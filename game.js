@@ -191,7 +191,7 @@ function sidebar(){
       title='3 · Lead a card';body='Play the 7 of spades for this example. Everyone with spades must follow. Watch who wins and gets to lead next.';
     }else if(canReveal()){
       title=g.guided?'4 · Call trump':'You’re out of '+suitNames[lead];
-      body=g.guided&&g.history.length===1?'You’re out of hearts. Tap Reveal trump to see how diamonds can win this trick. In practice you could discard instead.':'You have no '+suitNames[lead]+'. Discard freely or reveal trump. If you ask and hold trump, you must play one now.';
+      body=g.guided&&g.history.length===1?'You’re out of '+suitNames[lead]+'. Tap Reveal trump to see how diamonds can win this trick. In practice you could discard instead.':'You have no '+suitNames[lead]+'. Discard freely or reveal trump. If you ask and hold trump, you must play one now.';
       action=btn('Reveal trump','reveal','','primary');
     }else if(g.asked){
       title='Trump is '+suitLabel(g.trump);body=legal().every(c=>c.s===g.trump)?'You called trump and hold '+suitNames[g.trump]+'. Play one of the highlighted legal cards.':'You called trump but don’t hold any. You may discard any card.';
