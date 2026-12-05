@@ -33,7 +33,8 @@ async function finish(p,already=0){
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
   await p.evaluate(()=>window.scrollTo(0,0));
   await p.screenshot({path:'/tmp/twentynine-mobile.png'});
-  await click(p,'[data-value="7S"]');await b(p,'advance').tap();await b(p,'reveal').tap();
+  await click(p,'[data-value="7S"]');await b(p,'advance').tap();await b(p,'reveal').waitFor();
+  assert.match(await p.locator('#turn-help').innerText(),/out of spades/);await b(p,'reveal').tap();
   assert.equal(await p.locator('.hand button:not([disabled]):not(.red)').count(),0);
   assert.equal(await p.locator('.hand button:not([disabled])').count(),4);
   await finish(p,1);
