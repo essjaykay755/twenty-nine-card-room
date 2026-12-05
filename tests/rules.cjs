@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {deck,winning,allowed,demoDeal}=require('../game.js');
+const c=id=>deck.find(x=>x.id===id);
+const t=(...ids)=>ids.map((id,p)=>({p,card:c(id)}));
+assert.equal(deck.length,32);assert.equal(deck.reduce((n,x)=>n+x.v,0),28);
+const guided=demoDeal().flat();assert.equal(guided.length,32);assert.equal(new Set(guided.map(x=>x.id)).size,32);
+assert.equal(winning(t('AS','9S','JS','10S'),null).card.id,'JS');
+assert.equal(winning(t('10S','AD','9S','JD'),null).card.id,'9S');
+assert.equal(winning(t('10S','AD','9S','JD'),'D').card.id,'JD');
+assert.equal(winning(t('7S','JD','JH','9C'),'C').card.id,'9C');
+assert.deepEqual(allowed([c('7S'),c('JD')],t('JS'),'D',true).map(x=>x.id),['7S']);
+assert.deepEqual(allowed([c('7H'),c('JD')],t('JS'),'D',true).map(x=>x.id),['JD']);
+assert.deepEqual(allowed([c('7H'),c('JC')],t('JS'),'D',true).map(x=>x.id),['7H','JC']);
+assert.deepEqual(allowed([c('7H'),c('JD')],t('JS'),null,false).map(x=>x.id),['7H','JD']);
+console.log('10 rule assertions passed.');
